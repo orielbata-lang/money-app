@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION whenever the app changes so phones pick up the new files. */
-var VERSION = 'money-v2';
+var VERSION = 'money-v3';
 var FILES = ["./", "index.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "fonts/Fredoka-latin-ext.woff2", "fonts/Fredoka-latin.woff2", "fonts/Nunito-latin-ext.woff2", "fonts/Nunito-latin.woff2", "fonts/PixelifySans-latin-ext.woff2", "fonts/PixelifySans-latin.woff2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
